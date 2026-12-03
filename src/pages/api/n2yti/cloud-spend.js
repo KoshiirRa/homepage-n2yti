@@ -1,6 +1,6 @@
 import { withAuth } from "utils/auth";
 
-const PROM_URL = (process.env.PROMETHEUS_URL || "http://10.42.42.10:9090").replace(/\/+$/, "");
+const PROM_URL = (process.env.PROMETHEUS_URL || "").replace(/\/+$/, "");
 
 const PROVIDERS = [
   { key: "digitalocean", label: "DigitalOcean", metric: "cloud_cost_digitalocean_mtd_usd" },
@@ -20,6 +20,7 @@ async function queryMetric(metric) {
 }
 
 async function handler(req, res) {
+  if (!PROM_URL) return res.status(200).json({});
   try {
     const breakdown = await Promise.all(
       PROVIDERS.map(async (p) => ({

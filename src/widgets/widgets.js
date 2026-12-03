@@ -83,6 +83,7 @@ import myspeed from "./myspeed/widget";
 import n2ytialerts from "./n2ytialerts/widget";
 import n2yticloudspend from "./n2yticloudspend/widget";
 import n2ytigameservers from "./n2ytigameservers/widget";
+import n2ytigithubrepos from "./n2ytigithubrepos/widget";
 import n2ytihosthealth from "./n2ytihosthealth/widget";
 import n2ytiroadmap from "./n2ytiroadmap/widget";
 import navidrome from "./navidrome/widget";
@@ -168,6 +169,7 @@ import yourspotify from "./yourspotify/widget";
 import zabbix from "./zabbix/widget";
 
 const widgets = {
+  n2ytigithubrepos,
   n2ytihosthealth,
   n2yticloudspend,
   n2ytigameservers,

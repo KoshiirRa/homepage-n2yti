@@ -1,6 +1,6 @@
 import { withAuth } from "utils/auth";
 
-const PROM_URL = (process.env.PROMETHEUS_URL || "http://10.42.42.10:9090").replace(/\/+$/, "");
+const PROM_URL = (process.env.PROMETHEUS_URL || "").replace(/\/+$/, "");
 
 async function promQuery(query) {
   const url = `${PROM_URL}/api/v1/query?query=${encodeURIComponent(query)}`;
@@ -11,6 +11,7 @@ async function promQuery(query) {
 }
 
 async function handler(req, res) {
+  if (!PROM_URL) return res.status(200).json({});
   try {
     const [cpuRes, memRes, diskRes] = await Promise.all([
       promQuery('100 - (avg by (instance) (irate(node_cpu_seconds_total{mode="idle"}[5m])) * 100)'),

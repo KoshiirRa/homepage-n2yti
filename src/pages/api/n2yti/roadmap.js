@@ -1,10 +1,10 @@
 import { withAuth } from "utils/auth";
 
-const REPO = process.env.GH_HOMELAB_REPO || "KoshiirRa/Homelab";
+const REPO = process.env.GH_HOMELAB_REPO || "";
 
 async function handler(req, res) {
   const token = process.env.GH_TOKEN || "";
-  if (!token) return res.status(200).json({ issues: [] });
+  if (!token || !REPO) return res.status(200).json({ issues: [] });
 
   try {
     const resp = await fetch(`https://api.github.com/repos/${REPO}/issues?state=open&per_page=6&sort=updated`, {

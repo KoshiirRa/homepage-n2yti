@@ -1,8 +1,9 @@
 import { withAuth } from "utils/auth";
 
-const AM_URL = (process.env.ALERTMANAGER_URL || "http://10.42.42.10:9093").replace(/\/+$/, "");
+const AM_URL = (process.env.ALERTMANAGER_URL || "").replace(/\/+$/, "");
 
 async function handler(req, res) {
+  if (!AM_URL) return res.status(200).json({ alerts: [] });
   try {
     const resp = await fetch(`${AM_URL}/api/v2/alerts?active=true&silenced=false`, {
       signal: AbortSignal.timeout(6000),

@@ -1,9 +1,9 @@
 import { withAuth } from "utils/auth";
 
 export async function fetchGameServers() {
-  const baseUrl = (process.env.PTERODACTYL_URL || "http://10.42.42.72").replace(/\/+$/, "");
+  const baseUrl = (process.env.PTERODACTYL_URL || "").replace(/\/+$/, "");
   const apiKey = process.env.PTERODACTYL_API_KEY || "";
-  if (!apiKey) return [];
+  if (!baseUrl || !apiKey) return [];
 
   const resp = await fetch(`${baseUrl}/api/client`, {
     headers: {
