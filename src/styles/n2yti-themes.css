@@ -1,6 +1,8 @@
 @import url("https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&display=swap");
 
-/* Shared LCARS structural styling (pure CSS, zero images) */
+/* ==========================================================================
+   LCARS-26 PURE-CSS STRUCTURAL THEME (ZERO IMAGES)
+   ========================================================================== */
 html[data-n2yti-theme^="lcars-"],
 html[data-n2yti-theme^="lcars-"] body,
 html[data-n2yti-theme^="lcars-"] #__next,
@@ -9,13 +11,87 @@ html[data-n2yti-theme^="lcars-"] #page_wrapper {
   background-image: none !important;
   color: var(--lcars-text, #ffcc99) !important;
   font-family: "Antonio", "Arial Narrow", system-ui, sans-serif !important;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
 }
 
+/* Signature LCARS Top Bar + Left Elbow Frame */
+html[data-n2yti-theme^="lcars-"] #page_wrapper {
+  position: relative;
+  padding-left: 28px !important;
+  padding-top: 34px !important;
+}
+
+html[data-n2yti-theme^="lcars-"] #page_wrapper::before {
+  content: "LCARS 47-N2YTI  //  HOMELAB COMMAND  //  STATUS NOMINAL";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 28px;
+  line-height: 28px;
+  padding-left: 44px;
+  padding-right: 16px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #000000;
+  z-index: 40;
+  background: linear-gradient(
+    90deg,
+    var(--lcars-primary) 0%,
+    var(--lcars-primary) 58%,
+    #000000 58%,
+    #000000 58.6%,
+    var(--lcars-secondary) 58.6%,
+    var(--lcars-secondary) 78%,
+    #000000 78%,
+    #000000 78.6%,
+    var(--lcars-accent) 78.6%,
+    var(--lcars-accent) 92%,
+    #000000 92%,
+    #000000 92.6%,
+    var(--lcars-primary) 92.6%,
+    var(--lcars-primary) 100%
+  );
+  border-bottom: 4px solid #000000;
+}
+
+html[data-n2yti-theme^="lcars-"] #page_wrapper::after {
+  content: "";
+  position: fixed;
+  top: 28px;
+  left: 0;
+  bottom: 0;
+  width: 22px;
+  z-index: 39;
+  background: linear-gradient(
+    180deg,
+    var(--lcars-primary) 0%,
+    var(--lcars-primary) 22%,
+    #000000 22%,
+    #000000 23%,
+    var(--lcars-secondary) 23%,
+    var(--lcars-secondary) 54%,
+    #000000 54%,
+    #000000 55%,
+    var(--lcars-accent) 55%,
+    var(--lcars-accent) 82%,
+    #000000 82%,
+    #000000 83%,
+    var(--lcars-primary) 83%,
+    var(--lcars-primary) 100%
+  );
+  border-top-right-radius: 20px;
+  border-right: 4px solid #000000;
+}
+
+/* LCARS Tab Bar (Chunky Console Pills) */
 html[data-n2yti-theme^="lcars-"] #myTab,
 html[data-n2yti-theme^="lcars-"] [role="tablist"] {
-  border-bottom: 4px solid var(--lcars-primary) !important;
-  padding-bottom: 0.5rem;
+  border-bottom: 6px solid var(--lcars-primary) !important;
+  border-bottom-left-radius: 16px;
+  padding-bottom: 0.65rem;
+  margin-bottom: 1.25rem;
   gap: 0.5rem;
 }
 
@@ -24,10 +100,20 @@ html[data-n2yti-theme^="lcars-"] #myTab button {
   border-radius: 9999px !important;
   text-transform: uppercase !important;
   font-weight: 700 !important;
+  font-size: 0.95rem !important;
+  letter-spacing: 0.08em !important;
   background-color: var(--lcars-secondary) !important;
   color: #000000 !important;
-  padding: 0.35rem 1.25rem !important;
-  border: none !important;
+  padding: 0.4rem 1.5rem !important;
+  border: 2px solid #000000 !important;
+  transition:
+    filter 120ms ease,
+    transform 120ms ease;
+}
+
+html[data-n2yti-theme^="lcars-"] [role="tab"] button:hover,
+html[data-n2yti-theme^="lcars-"] #myTab button:hover {
+  filter: brightness(1.15);
 }
 
 html[data-n2yti-theme^="lcars-"] [role="tab"] button[aria-selected="true"],
@@ -36,38 +122,74 @@ html[data-n2yti-theme^="lcars-"] #myTab button[aria-selected="true"] {
   color: #000000 !important;
   box-shadow:
     0 0 0 2px #000000,
-    0 0 0 4px var(--lcars-accent) !important;
+    0 0 0 5px var(--lcars-accent) !important;
 }
 
+/* Full-Width LCARS Section Header Bars */
 html[data-n2yti-theme^="lcars-"] h2,
 html[data-n2yti-theme^="lcars-"] .service-group-name {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
   text-transform: uppercase !important;
   color: var(--lcars-primary) !important;
   font-weight: 700 !important;
-  border-left: 14px solid var(--lcars-accent) !important;
-  border-top-left-radius: 12px;
-  border-bottom-left-radius: 12px;
-  padding-left: 0.65rem !important;
-  letter-spacing: 0.08em;
+  font-size: 1.15rem !important;
+  letter-spacing: 0.12em !important;
+  border-left: 22px solid var(--lcars-accent) !important;
+  border-top-left-radius: 9999px;
+  border-bottom-left-radius: 9999px;
+  padding: 0.2rem 0 0.2rem 0.75rem !important;
+  margin-bottom: 0.75rem !important;
 }
 
+html[data-n2yti-theme^="lcars-"] h2::after,
+html[data-n2yti-theme^="lcars-"] .service-group-name::after {
+  content: "";
+  flex: 1;
+  height: 10px;
+  background: linear-gradient(
+    90deg,
+    var(--lcars-primary) 0%,
+    var(--lcars-primary) 75%,
+    #000000 75%,
+    #000000 77%,
+    var(--lcars-secondary) 77%,
+    var(--lcars-secondary) 100%
+  );
+  border-top-right-radius: 9999px;
+  border-bottom-right-radius: 9999px;
+}
+
+/* Alternating Multi-Color LCARS Service Cards */
 html[data-n2yti-theme^="lcars-"] .service-card,
 html[data-n2yti-theme^="lcars-"] .bookmark-card,
 html[data-n2yti-theme^="lcars-"] li.service > div,
 html[data-n2yti-theme^="lcars-"] .information-widget-resource {
-  background-color: #0c0c12 !important;
-  border: 1px solid var(--lcars-border, #333) !important;
-  border-left: 8px solid var(--lcars-primary) !important;
-  border-radius: 14px 6px 6px 14px !important;
+  background-color: #08080c !important;
+  border: 2px solid var(--lcars-border, #333) !important;
+  border-left: 16px solid var(--lcars-primary) !important;
+  border-radius: 18px 8px 8px 18px !important;
+  text-transform: uppercase;
+}
+
+html[data-n2yti-theme^="lcars-"] li.service:nth-child(3n + 2) > div {
+  border-left-color: var(--lcars-secondary) !important;
+}
+
+html[data-n2yti-theme^="lcars-"] li.service:nth-child(3n) > div {
+  border-left-color: var(--lcars-accent) !important;
 }
 
 html[data-n2yti-theme^="lcars-"] .service-card:hover,
 html[data-n2yti-theme^="lcars-"] li.service > div:hover {
-  border-left-color: var(--lcars-accent) !important;
-  background-color: #161622 !important;
+  background-color: #141420 !important;
+  border-color: var(--lcars-primary) !important;
 }
 
-/* 1. LCARS Classic (classic.css) */
+/* ==========================================================================
+   6 AUTHENTIC LCARS-26 COLOR PALETTES
+   ========================================================================== */
 html[data-n2yti-theme="lcars-classic"] {
   --lcars-primary: #eb943a;
   --lcars-secondary: #baa4e5;
@@ -76,7 +198,6 @@ html[data-n2yti-theme="lcars-classic"] {
   --lcars-border: #7a506d;
 }
 
-/* 2. LCARS Voyager (voyager.css) */
 html[data-n2yti-theme="lcars-voyager"] {
   --lcars-primary: #fb9004;
   --lcars-secondary: #55a7ff;
@@ -85,7 +206,6 @@ html[data-n2yti-theme="lcars-voyager"] {
   --lcars-border: #74788b;
 }
 
-/* 3. LCARS Nemesis Blue (nemesis-blue.css) */
 html[data-n2yti-theme="lcars-nemesis"] {
   --lcars-primary: #6699ff;
   --lcars-secondary: #88bbff;
@@ -94,7 +214,6 @@ html[data-n2yti-theme="lcars-nemesis"] {
   --lcars-border: #52526a;
 }
 
-/* 4. LCARS Lower Decks (lower-decks.css) */
 html[data-n2yti-theme="lcars-lower-decks"] {
   --lcars-primary: #ff7700;
   --lcars-secondary: #ffaa44;
@@ -103,7 +222,6 @@ html[data-n2yti-theme="lcars-lower-decks"] {
   --lcars-border: #cc5500;
 }
 
-/* 5. LCARS Lower Decks PADD (lower-decks-padd.css) */
 html[data-n2yti-theme="lcars-lower-decks-padd"] {
   --lcars-primary: #5588ee;
   --lcars-secondary: #66ccff;
@@ -112,7 +230,6 @@ html[data-n2yti-theme="lcars-lower-decks-padd"] {
   --lcars-border: #455580;
 }
 
-/* 6. LCARS Picard (picard.css) */
 html[data-n2yti-theme="lcars-picard"] {
   --lcars-primary: #e09145;
   --lcars-secondary: #6b8cae;
@@ -121,7 +238,9 @@ html[data-n2yti-theme="lcars-picard"] {
   --lcars-border: #4a3a2a;
 }
 
-/* 7. Neon Cyberpunk */
+/* ==========================================================================
+   NON-LCARS THEMES
+   ========================================================================== */
 html[data-n2yti-theme="neon"],
 html[data-n2yti-theme="neon"] body,
 html[data-n2yti-theme="neon"] #__next {
@@ -139,7 +258,6 @@ html[data-n2yti-theme="neon"] h2 {
   text-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
 }
 
-/* 8. Dwarven Bard (TTRPG Dark Gold) */
 html[data-n2yti-theme="dwarven-bard"],
 html[data-n2yti-theme="dwarven-bard"] body,
 html[data-n2yti-theme="dwarven-bard"] #__next {
