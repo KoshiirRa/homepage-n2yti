@@ -1,3 +1,9 @@
+import { promises as fs } from "fs";
+import path from "path";
+
+import { CONF_DIR } from "utils/config/config";
+import { loadYaml } from "utils/config/yaml";
+
 const CACHE_TTL_MS = parseInt(process.env.DOCKHAND_CACHE_TTL_MS || "30000", 10);
 
 const NOISE_PATTERNS = [
@@ -30,6 +36,16 @@ let cache = {
 
 export function clearDockhandCache() {
   cache = { timestamp: 0, groups: null, statusMap: new Map() };
+}
+
+async function loadDockhandOverrides() {
+  try {
+    const raw = await fs.readFile(path.join(CONF_DIR, "dockhand-overrides.yaml"), "utf8");
+    const parsed = loadYaml(raw);
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
 }
 
 function getDockhandConfig() {
@@ -86,7 +102,7 @@ export function isNoiseContainer(name, image, labels = {}) {
   return NOISE_PATTERNS.some((re) => re.test(target));
 }
 
-export function mapContainerToService(container, envName, envHost) {
+export function mapContainerToService(container, envName, envHost, overrides = {}) {
   const rawNames = container.Names || container.names || [container.name || "unknown"];
   const rawName = (rawNames[0] || "unknown").replace(/^\/+/, "");
   const image = container.Image || container.image || "";
@@ -107,10 +123,14 @@ export function mapContainerToService(container, envName, envHost) {
     return null;
   }
 
-  const displayName =
-    labels["homepage.name"] || rawName.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  const ov = overrides[rawName] || overrides[rawName.toLowerCase()] || {};
+  if (ov.ignore === true) return null;
 
-  const groupName = labels["homepage.group"] || envName || "Homelab";
+  const finalHref = ov.href || href;
+  const displayName =
+    ov.name || labels["homepage.name"] || rawName.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+
+  const groupName = ov.group || labels["homepage.group"] || envName || "Homelab";
   const weight = labels["homepage.weight"] ? parseInt(labels["homepage.weight"], 10) : 500;
 
   const statusEndpoint = `http://127.0.0.1:${process.env.PORT || 3000}/api/dockhand/status/${encodeURIComponent(envName)}/${encodeURIComponent(rawName)}`;
@@ -119,9 +139,9 @@ export function mapContainerToService(container, envName, envHost) {
     groupName,
     service: {
       name: displayName,
-      href: href || "#",
+      href: finalHref || "#",
       description: labels["homepage.description"] || `${envName} (${state})`,
-      icon: labels["homepage.icon"] || rawName.toLowerCase().replace(/[^a-z0-9-]/g, ""),
+      icon: ov.icon || labels["homepage.icon"] || rawName.toLowerCase().replace(/[^a-z0-9-]/g, ""),
       siteMonitor: labels["homepage.siteMonitor"] || statusEndpoint,
       weight,
       type: "service",
@@ -147,7 +167,10 @@ export async function servicesFromDockhand() {
   }
 
   try {
-    const envsRaw = await fetchDockhandJson(url, apiKey, "/api/environments");
+    const [envsRaw, overrides] = await Promise.all([
+      fetchDockhandJson(url, apiKey, "/api/environments"),
+      loadDockhandOverrides(),
+    ]);
     const envs = Array.isArray(envsRaw) ? envsRaw : envsRaw?.environments || envsRaw?.data || [];
 
     const groupMap = new Map();
@@ -176,7 +199,7 @@ export async function servicesFromDockhand() {
               status: c.Status || c.status || "",
             });
 
-            const mapped = mapContainerToService(c, envName, envHost);
+            const mapped = mapContainerToService(c, envName, envHost, overrides);
             if (!mapped) continue;
 
             if (!groupMap.has(mapped.groupName)) {
