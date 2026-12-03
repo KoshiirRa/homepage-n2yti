@@ -4,7 +4,7 @@ import path from "path";
 import { CONF_DIR } from "utils/config/config";
 import { loadYaml } from "utils/config/yaml";
 
-const CACHE_TTL_MS = parseInt(process.env.DOCKHAND_CACHE_TTL_MS || "30000", 10);
+const CACHE_TTL_MS = parseInt(process.env.DOCKHAND_CACHE_TTL_MS || "60000", 10);
 
 const NOISE_PATTERNS = [
   /postgres/i,
@@ -28,6 +28,8 @@ const NOISE_PATTERNS = [
   /mwoffliner/i,
 ];
 
+let inFlight = null;
+
 let cache = {
   timestamp: 0,
   groups: null,
@@ -35,6 +37,7 @@ let cache = {
 };
 
 export function clearDockhandCache() {
+  inFlight = null;
   cache = { timestamp: 0, groups: null, statusMap: new Map() };
 }
 
@@ -62,7 +65,7 @@ async function fetchDockhandJson(baseUrl, apiKey, endpoint) {
       Accept: "application/json",
       "User-Agent": "homepage-n2yti/1.0",
     },
-    signal: AbortSignal.timeout(10000),
+    signal: AbortSignal.timeout(20000),
   });
   if (!resp.ok) {
     throw new Error(`Dockhand API ${endpoint} returned ${resp.status}`);
@@ -166,65 +169,75 @@ export async function servicesFromDockhand() {
     return cache.groups;
   }
 
-  try {
-    const [envsRaw, overrides] = await Promise.all([
-      fetchDockhandJson(url, apiKey, "/api/environments"),
-      loadDockhandOverrides(),
-    ]);
-    const envs = Array.isArray(envsRaw) ? envsRaw : envsRaw?.environments || envsRaw?.data || [];
-
-    const groupMap = new Map();
-    const newStatusMap = new Map();
-
-    await Promise.all(
-      envs.map(async (env) => {
-        const envId = env.id ?? env.Id ?? env.name;
-        const envName = env.name || env.Name || String(envId);
-        const envHost = env.host || env.ip || env.address || "";
-        try {
-          const containersRaw = await fetchDockhandJson(
-            url,
-            apiKey,
-            `/api/containers?env=${encodeURIComponent(envId)}`,
-          );
-          const containers = Array.isArray(containersRaw)
-            ? containersRaw
-            : containersRaw?.containers || containersRaw?.data || [];
-
-          for (const c of containers) {
-            const rawNames = c.Names || c.names || [c.name || "unknown"];
-            const rawName = (rawNames[0] || "unknown").replace(/^\/+/, "");
-            newStatusMap.set(`${envName}/${rawName}`, {
-              state: c.State || c.state || "unknown",
-              status: c.Status || c.status || "",
-            });
-
-            const mapped = mapContainerToService(c, envName, envHost, overrides);
-            if (!mapped) continue;
-
-            if (!groupMap.has(mapped.groupName)) {
-              groupMap.set(mapped.groupName, {
-                name: mapped.groupName,
-                type: "group",
-                services: [],
-                groups: [],
-              });
-            }
-            groupMap.get(mapped.groupName).services.push(mapped.service);
-          }
-        } catch (err) {
-          console.warn(`Failed to fetch containers for Dockhand env ${envName}: ${err.message}`);
-        }
-      }),
-    );
-
-    const groups = Array.from(groupMap.values());
-    cache = { timestamp: now, groups, statusMap: newStatusMap };
-    return groups;
-  } catch (err) {
-    console.error(`Dockhand discovery failed: ${err.message}`);
-    return cache.groups || [];
+  if (inFlight) {
+    return inFlight;
   }
+
+  inFlight = (async () => {
+    try {
+      const [envsRaw, overrides] = await Promise.all([
+        fetchDockhandJson(url, apiKey, "/api/environments"),
+        loadDockhandOverrides(),
+      ]);
+      const envs = Array.isArray(envsRaw) ? envsRaw : envsRaw?.environments || envsRaw?.data || [];
+
+      const groupMap = new Map();
+      const newStatusMap = new Map();
+
+      await Promise.all(
+        envs.map(async (env) => {
+          const envId = env.id ?? env.Id ?? env.name;
+          const envName = env.name || env.Name || String(envId);
+          const envHost = env.host || env.ip || env.address || "";
+          try {
+            const containersRaw = await fetchDockhandJson(
+              url,
+              apiKey,
+              `/api/containers?env=${encodeURIComponent(envId)}`,
+            );
+            const containers = Array.isArray(containersRaw)
+              ? containersRaw
+              : containersRaw?.containers || containersRaw?.data || [];
+
+            for (const c of containers) {
+              const rawNames = c.Names || c.names || [c.name || "unknown"];
+              const rawName = (rawNames[0] || "unknown").replace(/^\/+/, "");
+              newStatusMap.set(`${envName}/${rawName}`, {
+                state: c.State || c.state || "unknown",
+                status: c.Status || c.status || "",
+              });
+
+              const mapped = mapContainerToService(c, envName, envHost, overrides);
+              if (!mapped) continue;
+
+              if (!groupMap.has(mapped.groupName)) {
+                groupMap.set(mapped.groupName, {
+                  name: mapped.groupName,
+                  type: "group",
+                  services: [],
+                  groups: [],
+                });
+              }
+              groupMap.get(mapped.groupName).services.push(mapped.service);
+            }
+          } catch (err) {
+            console.warn(`Failed to fetch containers for Dockhand env ${envName}: ${err.message}`);
+          }
+        }),
+      );
+
+      const groups = Array.from(groupMap.values());
+      cache = { timestamp: now, groups, statusMap: newStatusMap };
+      return groups;
+    } catch (err) {
+      console.error(`Dockhand discovery failed: ${err.message}`);
+      return cache.groups || [];
+    } finally {
+      inFlight = null;
+    }
+  })();
+
+  return inFlight;
 }
 
 export async function getDockhandContainerStatus(envName, containerName) {
