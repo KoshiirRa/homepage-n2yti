@@ -2,6 +2,7 @@ import { promises as fs } from "fs";
 import path from "path";
 
 import { fetchGameServers } from "pages/api/n2yti/game-servers";
+import { withAuth } from "utils/auth";
 import { CONF_DIR } from "utils/config/config";
 import { loadYaml } from "utils/config/yaml";
 
@@ -23,7 +24,7 @@ async function checkUrl(url) {
   }
 }
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   let publicServices = [];
   try {
     const raw = await fs.readFile(path.join(CONF_DIR, "public.yaml"), "utf8");
@@ -59,3 +60,5 @@ export default async function handler(req, res) {
     services: publicServices,
   });
 }
+
+export default withAuth(handler);
