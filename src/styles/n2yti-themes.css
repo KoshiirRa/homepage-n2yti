@@ -1,0 +1,156 @@
+@import url("https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&display=swap");
+
+/* Shared LCARS structural styling (pure CSS, zero images) */
+html[data-n2yti-theme^="lcars-"],
+html[data-n2yti-theme^="lcars-"] body,
+html[data-n2yti-theme^="lcars-"] #__next,
+html[data-n2yti-theme^="lcars-"] #page_wrapper {
+  background-color: #000000 !important;
+  background-image: none !important;
+  color: var(--lcars-text, #ffcc99) !important;
+  font-family: "Antonio", "Arial Narrow", system-ui, sans-serif !important;
+  letter-spacing: 0.03em;
+}
+
+html[data-n2yti-theme^="lcars-"] #myTab,
+html[data-n2yti-theme^="lcars-"] [role="tablist"] {
+  border-bottom: 4px solid var(--lcars-primary) !important;
+  padding-bottom: 0.5rem;
+  gap: 0.5rem;
+}
+
+html[data-n2yti-theme^="lcars-"] [role="tab"] button,
+html[data-n2yti-theme^="lcars-"] #myTab button {
+  border-radius: 9999px !important;
+  text-transform: uppercase !important;
+  font-weight: 700 !important;
+  background-color: var(--lcars-secondary) !important;
+  color: #000000 !important;
+  padding: 0.35rem 1.25rem !important;
+  border: none !important;
+}
+
+html[data-n2yti-theme^="lcars-"] [role="tab"] button[aria-selected="true"],
+html[data-n2yti-theme^="lcars-"] #myTab button[aria-selected="true"] {
+  background-color: var(--lcars-primary) !important;
+  color: #000000 !important;
+  box-shadow:
+    0 0 0 2px #000000,
+    0 0 0 4px var(--lcars-accent) !important;
+}
+
+html[data-n2yti-theme^="lcars-"] h2,
+html[data-n2yti-theme^="lcars-"] .service-group-name {
+  text-transform: uppercase !important;
+  color: var(--lcars-primary) !important;
+  font-weight: 700 !important;
+  border-left: 14px solid var(--lcars-accent) !important;
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+  padding-left: 0.65rem !important;
+  letter-spacing: 0.08em;
+}
+
+html[data-n2yti-theme^="lcars-"] .service-card,
+html[data-n2yti-theme^="lcars-"] .bookmark-card,
+html[data-n2yti-theme^="lcars-"] li.service > div,
+html[data-n2yti-theme^="lcars-"] .information-widget-resource {
+  background-color: #0c0c12 !important;
+  border: 1px solid var(--lcars-border, #333) !important;
+  border-left: 8px solid var(--lcars-primary) !important;
+  border-radius: 14px 6px 6px 14px !important;
+}
+
+html[data-n2yti-theme^="lcars-"] .service-card:hover,
+html[data-n2yti-theme^="lcars-"] li.service > div:hover {
+  border-left-color: var(--lcars-accent) !important;
+  background-color: #161622 !important;
+}
+
+/* 1. LCARS Classic (classic.css) */
+html[data-n2yti-theme="lcars-classic"] {
+  --lcars-primary: #eb943a;
+  --lcars-secondary: #baa4e5;
+  --lcars-accent: #8899ff;
+  --lcars-text: #fcc19f;
+  --lcars-border: #7a506d;
+}
+
+/* 2. LCARS Voyager (voyager.css) */
+html[data-n2yti-theme="lcars-voyager"] {
+  --lcars-primary: #fb9004;
+  --lcars-secondary: #55a7ff;
+  --lcars-accent: #ffbb33;
+  --lcars-text: #ffe1ca;
+  --lcars-border: #74788b;
+}
+
+/* 3. LCARS Nemesis Blue (nemesis-blue.css) */
+html[data-n2yti-theme="lcars-nemesis"] {
+  --lcars-primary: #6699ff;
+  --lcars-secondary: #88bbff;
+  --lcars-accent: #ffcc99;
+  --lcars-text: #ebf0ff;
+  --lcars-border: #52526a;
+}
+
+/* 4. LCARS Lower Decks (lower-decks.css) */
+html[data-n2yti-theme="lcars-lower-decks"] {
+  --lcars-primary: #ff7700;
+  --lcars-secondary: #ffaa44;
+  --lcars-accent: #ff4400;
+  --lcars-text: #ffeecc;
+  --lcars-border: #cc5500;
+}
+
+/* 5. LCARS Lower Decks PADD (lower-decks-padd.css) */
+html[data-n2yti-theme="lcars-lower-decks-padd"] {
+  --lcars-primary: #5588ee;
+  --lcars-secondary: #66ccff;
+  --lcars-accent: #88eeff;
+  --lcars-text: #f3f3fc;
+  --lcars-border: #455580;
+}
+
+/* 6. LCARS Picard (picard.css) */
+html[data-n2yti-theme="lcars-picard"] {
+  --lcars-primary: #e09145;
+  --lcars-secondary: #6b8cae;
+  --lcars-accent: #f0c078;
+  --lcars-text: #f2e4cf;
+  --lcars-border: #4a3a2a;
+}
+
+/* 7. Neon Cyberpunk */
+html[data-n2yti-theme="neon"],
+html[data-n2yti-theme="neon"] body,
+html[data-n2yti-theme="neon"] #__next {
+  background-color: #090a14 !important;
+  color: #e2e8f0 !important;
+}
+html[data-n2yti-theme="neon"] .service-card,
+html[data-n2yti-theme="neon"] li.service > div {
+  background-color: #111326 !important;
+  border: 1px solid #ff2a85 !important;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.15) !important;
+}
+html[data-n2yti-theme="neon"] h2 {
+  color: #00f0ff !important;
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+}
+
+/* 8. Dwarven Bard (TTRPG Dark Gold) */
+html[data-n2yti-theme="dwarven-bard"],
+html[data-n2yti-theme="dwarven-bard"] body,
+html[data-n2yti-theme="dwarven-bard"] #__next {
+  background-color: #14110f !important;
+  color: #f3e5ab !important;
+}
+html[data-n2yti-theme="dwarven-bard"] .service-card,
+html[data-n2yti-theme="dwarven-bard"] li.service > div {
+  background-color: #1e1915 !important;
+  border: 1px solid #8a6d3b !important;
+}
+html[data-n2yti-theme="dwarven-bard"] h2 {
+  color: #d4af37 !important;
+}

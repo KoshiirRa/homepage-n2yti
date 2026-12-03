@@ -1,8 +1,10 @@
+import N2ytiThemeSwitcher from "components/n2yti-theme-switcher";
 import { SessionProvider } from "next-auth/react";
 import { appWithTranslation } from "next-i18next/pages";
 import Head from "next/head";
 import "styles/globals.css";
 import "styles/manrope.css";
+import "styles/n2yti-themes.css";
 import "styles/plex-mono.css";
 import "styles/theme.css";
 import { SWRConfig } from "swr";
@@ -90,6 +92,7 @@ function MyApp({ Component, pageProps }) {
             <SettingsProvider>
               <TabProvider>
                 <Component {...pageProps} />
+                <N2ytiThemeSwitcher />
               </TabProvider>
             </SettingsProvider>
           </ThemeProvider>
