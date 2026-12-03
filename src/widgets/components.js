@@ -1,6 +1,11 @@
 import dynamic from "next/dynamic";
 
 const components = {
+  n2ytihosthealth: dynamic(() => import("./n2ytihosthealth/component")),
+  n2yticloudspend: dynamic(() => import("./n2yticloudspend/component")),
+  n2ytigameservers: dynamic(() => import("./n2ytigameservers/component")),
+  n2ytialerts: dynamic(() => import("./n2ytialerts/component")),
+  n2ytiroadmap: dynamic(() => import("./n2ytiroadmap/component")),
   adguard: dynamic(() => import("./adguard/component")),
   apcups: dynamic(() => import("./apcups/component")),
   arcane: dynamic(() => import("./arcane/component")),

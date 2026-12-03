@@ -1,3 +1,8 @@
+import n2ytihosthealth from "./n2ytihosthealth/widget";
+import n2yticloudspend from "./n2yticloudspend/widget";
+import n2ytigameservers from "./n2ytigameservers/widget";
+import n2ytialerts from "./n2ytialerts/widget";
+import n2ytiroadmap from "./n2ytiroadmap/widget";
 import adguard from "./adguard/widget";
 import apcups from "./apcups/widget";
 import arcane from "./arcane/widget";
@@ -163,6 +168,11 @@ import yourspotify from "./yourspotify/widget";
 import zabbix from "./zabbix/widget";
 
 const widgets = {
+  n2ytihosthealth,
+  n2yticloudspend,
+  n2ytigameservers,
+  n2ytialerts,
+  n2ytiroadmap,
   adguard,
   apcups,
   arcane,

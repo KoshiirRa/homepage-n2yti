@@ -9,6 +9,7 @@ import {
   servicesFromDocker,
   servicesFromKubernetes,
 } from "utils/config/service-helpers";
+import { servicesFromDockhand } from "utils/config/dockhand-helpers";
 import { cleanWidgetGroups, widgetsFromConfig } from "utils/config/widget-helpers";
 import { loadYaml } from "utils/config/yaml";
 
@@ -157,6 +158,7 @@ function mergeLayoutGroupsIntoConfigured(configuredGroups, layoutGroups) {
 export async function servicesResponse() {
   let discoveredDockerServices;
   let discoveredKubernetesServices;
+  let discoveredDockhandServices;
   let configuredServices;
   let initialSettings;
 
@@ -180,6 +182,14 @@ export async function servicesResponse() {
   }
 
   try {
+    discoveredDockhandServices = cleanServiceGroups(await servicesFromDockhand());
+  } catch (e) {
+    console.error("Failed to discover services from Dockhand API");
+    if (e) console.error(e.toString());
+    discoveredDockhandServices = [];
+  }
+
+  try {
     configuredServices = cleanServiceGroups(await servicesFromConfig());
   } catch (e) {
     console.error("Failed to load services.yaml, please check for errors");
@@ -200,6 +210,7 @@ export async function servicesResponse() {
       [
         discoveredDockerServices.map((group) => group.name),
         discoveredKubernetesServices.map((group) => group.name),
+        discoveredDockhandServices.map((group) => group.name),
         configuredServices.map((group) => group.name),
       ].flat(),
     ),
@@ -223,11 +234,19 @@ export async function servicesResponse() {
     const discoveredKubernetesGroup = findGroupByName(discoveredKubernetesServices, groupName) || {
       services: [],
     };
+    const discoveredDockhandGroup = findGroupByName(discoveredDockhandServices, groupName) || {
+      services: [],
+    };
     const configuredGroup = findGroupByName(configuredServices, groupName) || { services: [], groups: [] };
 
     const mergedGroup = {
       name: groupName,
-      services: [...discoveredDockerGroup.services, ...discoveredKubernetesGroup.services, ...configuredGroup.services]
+      services: [
+        ...discoveredDockerGroup.services,
+        ...discoveredKubernetesGroup.services,
+        ...discoveredDockhandGroup.services,
+        ...configuredGroup.services,
+      ]
         .filter((service) => service)
         .sort(compareServices),
       groups: [...configuredGroup.groups],

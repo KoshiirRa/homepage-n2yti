@@ -9,6 +9,7 @@ import { getKubeConfig } from "utils/config/kubernetes";
 import * as shvl from "utils/config/shvl";
 import { loadYaml } from "utils/config/yaml";
 import kubernetes from "utils/kubernetes/export";
+import { servicesFromDockhand } from "utils/config/dockhand-helpers";
 import createLogger from "utils/logger";
 import { parseVersionForUrl } from "utils/proxy/api-helpers";
 
@@ -792,6 +793,13 @@ export async function getServiceItem(group, service) {
   if (dockerServiceGroup) {
     const dockerServiceEntry = dockerServiceGroup.services.find((s) => s.name === service);
     if (dockerServiceEntry) return dockerServiceEntry;
+  }
+
+  const dockhandServices = await servicesFromDockhand();
+  const dockhandServiceGroup = findGroupByName(dockhandServices, group);
+  if (dockhandServiceGroup) {
+    const dockhandServiceEntry = dockhandServiceGroup.services.find((s) => s.name === service);
+    if (dockhandServiceEntry) return dockhandServiceEntry;
   }
 
   const kubernetesServices = await servicesFromKubernetes();
