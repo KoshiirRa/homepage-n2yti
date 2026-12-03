@@ -1,6 +1,7 @@
 import { promises as fs } from "fs";
-import { fetchGameServers } from "pages/api/n2yti/game-servers";
 import path from "path";
+
+import { fetchGameServers } from "pages/api/n2yti/game-servers";
 import { CONF_DIR } from "utils/config/config";
 import { loadYaml } from "utils/config/yaml";
 
