@@ -113,6 +113,8 @@ export function mapContainerToService(container, envName, envHost) {
   const groupName = labels["homepage.group"] || envName || "Homelab";
   const weight = labels["homepage.weight"] ? parseInt(labels["homepage.weight"], 10) : 500;
 
+  const statusEndpoint = `http://127.0.0.1:${process.env.PORT || 3000}/api/dockhand/status/${encodeURIComponent(envName)}/${encodeURIComponent(rawName)}`;
+
   return {
     groupName,
     service: {
@@ -120,7 +122,7 @@ export function mapContainerToService(container, envName, envHost) {
       href: href || "#",
       description: labels["homepage.description"] || `${envName} (${state})`,
       icon: labels["homepage.icon"] || rawName.toLowerCase().replace(/[^a-z0-9-]/g, ""),
-      siteMonitor: labels["homepage.siteMonitor"] || (href && href.startsWith("http") ? href : undefined),
+      siteMonitor: labels["homepage.siteMonitor"] || statusEndpoint,
       weight,
       type: "service",
       dockhand: {
