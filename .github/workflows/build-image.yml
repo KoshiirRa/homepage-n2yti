@@ -29,5 +29,5 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/homepage-n2yti:latest
-            ghcr.io/${{ github.repository_owner }}/homepage-n2yti:${{ github.sha }}
+            ghcr.io/koshiirra/homepage-n2yti:latest
+            ghcr.io/koshiirra/homepage-n2yti:${{ github.sha }}
