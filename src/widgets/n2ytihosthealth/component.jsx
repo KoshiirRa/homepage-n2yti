@@ -1,5 +1,5 @@
-import useSWR from "swr";
 import Container from "components/services/widget/container";
+import useSWR from "swr";
 
 const fetcher = (url) => fetch(url).then((r) => r.json());
 
@@ -14,7 +14,10 @@ export default function Component({ service }) {
           <div className="text-theme-500 dark:text-theme-400">Loading host telemetry...</div>
         ) : (
           hosts.map((h) => (
-            <div key={h.host} className="flex items-center justify-between gap-2 bg-theme-200/50 dark:bg-theme-900/40 rounded px-2 py-1">
+            <div
+              key={h.host}
+              className="flex items-center justify-between gap-2 bg-theme-200/50 dark:bg-theme-900/40 rounded px-2 py-1"
+            >
               <span className="font-semibold truncate w-28">{h.host}</span>
               <span className="text-theme-600 dark:text-theme-300">CPU {h.cpu ?? "-"}%</span>
               <span className="text-theme-600 dark:text-theme-300">RAM {h.mem ?? "-"}%</span>

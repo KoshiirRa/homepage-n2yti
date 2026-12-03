@@ -44,7 +44,9 @@ export default function PublicStatusPage() {
                       <span className="font-medium">{s.name}</span>
                     </div>
                     <div className="flex items-center gap-3 text-sm">
-                      {s.connect && <code className="text-slate-300 bg-slate-800 px-2 py-0.5 rounded">{s.connect}</code>}
+                      {s.connect && (
+                        <code className="text-slate-300 bg-slate-800 px-2 py-0.5 rounded">{s.connect}</code>
+                      )}
                       <span
                         className={`uppercase text-xs font-semibold ${
                           s.state === "online" ? "text-emerald-400" : "text-rose-400"

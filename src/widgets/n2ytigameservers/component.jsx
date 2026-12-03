@@ -1,5 +1,5 @@
-import useSWR from "swr";
 import Container from "components/services/widget/container";
+import useSWR from "swr";
 
 const fetcher = (url) => fetch(url).then((r) => r.json());
 
@@ -14,9 +14,14 @@ export default function Component({ service }) {
           <div className="text-theme-500 dark:text-theme-400">No active game servers</div>
         ) : (
           servers.map((s) => (
-            <div key={s.id} className="flex items-center justify-between bg-theme-200/50 dark:bg-theme-900/40 rounded px-2 py-1">
+            <div
+              key={s.id}
+              className="flex items-center justify-between bg-theme-200/50 dark:bg-theme-900/40 rounded px-2 py-1"
+            >
               <div className="flex items-center gap-1.5 truncate">
-                <span className={`inline-block w-2 h-2 rounded-full ${s.state === "running" ? "bg-emerald-500" : "bg-rose-500"}`} />
+                <span
+                  className={`inline-block w-2 h-2 rounded-full ${s.state === "running" ? "bg-emerald-500" : "bg-rose-500"}`}
+                />
                 <span className="font-semibold truncate">{s.name}</span>
               </div>
               <span className="font-mono text-theme-500 dark:text-theme-300">{s.connect || s.state}</span>

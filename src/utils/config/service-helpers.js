@@ -5,11 +5,11 @@ import Docker from "dockerode";
 
 import checkAndCopyConfig, { CONF_DIR, getSettings, substituteEnvironmentVars } from "utils/config/config";
 import getDockerArguments from "utils/config/docker";
+import { servicesFromDockhand } from "utils/config/dockhand-helpers";
 import { getKubeConfig } from "utils/config/kubernetes";
 import * as shvl from "utils/config/shvl";
 import { loadYaml } from "utils/config/yaml";
 import kubernetes from "utils/kubernetes/export";
-import { servicesFromDockhand } from "utils/config/dockhand-helpers";
 import createLogger from "utils/logger";
 import { parseVersionForUrl } from "utils/proxy/api-helpers";
 

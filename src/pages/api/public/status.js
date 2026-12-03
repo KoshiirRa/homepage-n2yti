@@ -1,8 +1,8 @@
 import { promises as fs } from "fs";
+import { fetchGameServers } from "pages/api/n2yti/game-servers";
 import path from "path";
 import { CONF_DIR } from "utils/config/config";
 import { loadYaml } from "utils/config/yaml";
-import { fetchGameServers } from "pages/api/n2yti/game-servers";
 
 const PRIVATE_IP_RE = /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/;
 

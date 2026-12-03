@@ -1,7 +1,3 @@
-import createLogger from "utils/logger";
-
-const logger = createLogger("dockhand-helpers");
-
 const CACHE_TTL_MS = parseInt(process.env.DOCKHAND_CACHE_TTL_MS || "30000", 10);
 
 const NOISE_PATTERNS = [
@@ -112,10 +108,7 @@ export function mapContainerToService(container, envName, envHost) {
   }
 
   const displayName =
-    labels["homepage.name"] ||
-    rawName
-      .replace(/[-_]+/g, " ")
-      .replace(/\b\w/g, (c) => c.toUpperCase());
+    labels["homepage.name"] || rawName.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 
   const groupName = labels["homepage.group"] || envName || "Homelab";
   const weight = labels["homepage.weight"] ? parseInt(labels["homepage.weight"], 10) : 500;
@@ -195,7 +188,7 @@ export async function servicesFromDockhand() {
             groupMap.get(mapped.groupName).services.push(mapped.service);
           }
         } catch (err) {
-          logger.warn(`Failed to fetch containers for Dockhand env ${envName}: ${err.message}`);
+          console.warn(`Failed to fetch containers for Dockhand env ${envName}: ${err.message}`);
         }
       }),
     );
@@ -204,7 +197,7 @@ export async function servicesFromDockhand() {
     cache = { timestamp: now, groups, statusMap: newStatusMap };
     return groups;
   } catch (err) {
-    logger.error(`Dockhand discovery failed: ${err.message}`);
+    console.error(`Dockhand discovery failed: ${err.message}`);
     return cache.groups || [];
   }
 }

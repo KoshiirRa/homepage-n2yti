@@ -1,5 +1,5 @@
-import useSWR from "swr";
 import Container from "components/services/widget/container";
+import useSWR from "swr";
 
 const fetcher = (url) => fetch(url).then((r) => r.json());
 
@@ -21,7 +21,9 @@ export default function Component({ service }) {
               rel="noreferrer"
               className="flex items-center justify-between gap-2 bg-theme-200/50 dark:bg-theme-900/40 hover:bg-theme-300/60 rounded px-2 py-1"
             >
-              <span className="truncate">#{i.number} {i.title}</span>
+              <span className="truncate">
+                #{i.number} {i.title}
+              </span>
             </a>
           ))
         )}

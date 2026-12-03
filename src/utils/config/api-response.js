@@ -2,6 +2,7 @@ import { promises as fs } from "fs";
 import path from "path";
 
 import checkAndCopyConfig, { CONF_DIR, getSettings, substituteEnvironmentVars } from "utils/config/config";
+import { servicesFromDockhand } from "utils/config/dockhand-helpers";
 import {
   cleanServiceGroups,
   findGroupByName,
@@ -9,7 +10,6 @@ import {
   servicesFromDocker,
   servicesFromKubernetes,
 } from "utils/config/service-helpers";
-import { servicesFromDockhand } from "utils/config/dockhand-helpers";
 import { cleanWidgetGroups, widgetsFromConfig } from "utils/config/widget-helpers";
 import { loadYaml } from "utils/config/yaml";
 

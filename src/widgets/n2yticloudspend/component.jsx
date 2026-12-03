@@ -1,5 +1,5 @@
-import useSWR from "swr";
 import Container from "components/services/widget/container";
+import useSWR from "swr";
 
 const fetcher = (url) => fetch(url).then((r) => r.json());
 
@@ -16,7 +16,10 @@ export default function Component({ service }) {
         </div>
         <div className="grid grid-cols-2 gap-1">
           {breakdown.map((b) => (
-            <div key={b.provider} className="flex justify-between bg-theme-200/50 dark:bg-theme-900/40 rounded px-2 py-0.5">
+            <div
+              key={b.provider}
+              className="flex justify-between bg-theme-200/50 dark:bg-theme-900/40 rounded px-2 py-0.5"
+            >
               <span>{b.provider}</span>
               <span className="font-mono">${b.usd.toFixed(2)}</span>
             </div>
