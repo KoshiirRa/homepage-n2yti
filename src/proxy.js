@@ -6,6 +6,10 @@ import { isAuthEnabled } from "utils/env";
 
 const authEnabled = isAuthEnabled();
 const authSecret = process.env.NEXTAUTH_SECRET || process.env.HOMEPAGE_AUTH_SECRET;
+const publicStatusHosts = (process.env.PUBLIC_STATUS_HOSTS || "")
+  .split(",")
+  .map((h) => h.trim().toLowerCase())
+  .filter(Boolean);
 
 // Prerendered pages carry `s-maxage`, and the dashboard HTML embeds the service and
 // bookmark inventory. Without this, a CDN or caching reverse proxy in front of Homepage
@@ -22,7 +26,25 @@ export async function proxy(req) {
     return NextResponse.json({ error: "Host validation failed. See logs for more details." }, { status: 400 });
   }
 
+  const reqHost = (req.headers.get("host") || "").toLowerCase().split(":")[0];
   const { pathname, search } = new URL(req.url);
+
+  if (publicStatusHosts.includes(reqHost)) {
+    if (pathname === "/") {
+      const publicUrl = new URL("/public", req.url);
+      return NextResponse.rewrite(publicUrl);
+    }
+    const allowedPublic =
+      pathname === "/public" ||
+      pathname.startsWith("/api/public/") ||
+      pathname.startsWith("/api/healthcheck") ||
+      pathname === "/site.webmanifest" ||
+      pathname === "/browserconfig.xml";
+    if (!allowedPublic) {
+      return NextResponse.json({ error: "Not found" }, { status: 404 });
+    }
+    return NextResponse.next();
+  }
   const isPublicAuthPath = pathname.startsWith("/api/healthcheck") || pathname === "/api/config/custom.css";
   if (authEnabled && !isPublicAuthPath) {
     // The MCP API handler authorizes both bearer tokens and Homepage sessions.
