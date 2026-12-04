@@ -86,6 +86,8 @@ import n2ytigameservers from "./n2ytigameservers/widget";
 import n2ytigithubrepos from "./n2ytigithubrepos/widget";
 import n2ytihosthealth from "./n2ytihosthealth/widget";
 import n2ytiroadmap from "./n2ytiroadmap/widget";
+import n2ytistonks from "./n2ytistonks/widget";
+import n2ytistonksticker from "./n2ytistonksticker/widget";
 import navidrome from "./navidrome/widget";
 import netalertx from "./netalertx/widget";
 import netbird from "./netbird/widget";
@@ -169,6 +171,8 @@ import yourspotify from "./yourspotify/widget";
 import zabbix from "./zabbix/widget";
 
 const widgets = {
+  n2ytistonksticker,
+  n2ytistonks,
   n2ytigithubrepos,
   n2ytihosthealth,
   n2yticloudspend,

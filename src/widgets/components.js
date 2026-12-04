@@ -1,6 +1,8 @@
 import dynamic from "next/dynamic";
 
 const components = {
+  n2ytistonksticker: dynamic(() => import("./n2ytistonksticker/component")),
+  n2ytistonks: dynamic(() => import("./n2ytistonks/component")),
   n2ytigithubrepos: dynamic(() => import("./n2ytigithubrepos/component")),
   n2ytihosthealth: dynamic(() => import("./n2ytihosthealth/component")),
   n2yticloudspend: dynamic(() => import("./n2yticloudspend/component")),
