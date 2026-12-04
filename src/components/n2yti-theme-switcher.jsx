@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import N2ytiLcarsChrome from "components/n2yti-lcars-chrome";
 
 const THEMES = [
   { id: "default", label: "Slate (Default)" },
@@ -26,20 +27,25 @@ export default function N2ytiThemeSwitcher() {
     }
   }, [theme]);
 
+  const isLcars = theme.startsWith("lcars-");
+
   return (
-    <div className="fixed bottom-3 right-3 z-50">
-      <select
-        aria-label="Dashboard Theme"
-        value={theme}
-        onChange={(e) => setTheme(e.target.value)}
-        className="text-xs font-semibold rounded-full px-3 py-1.5 bg-slate-900/90 text-slate-100 border border-slate-700 shadow-lg backdrop-blur cursor-pointer focus:outline-none"
-      >
-        {THEMES.map((t) => (
-          <option key={t.id} value={t.id}>
-            Theme: {t.label}
-          </option>
-        ))}
-      </select>
-    </div>
+    <>
+      <N2ytiLcarsChrome active={isLcars} />
+      <div className="fixed bottom-3 right-3 z-50">
+        <select
+          aria-label="Dashboard Theme"
+          value={theme}
+          onChange={(e) => setTheme(e.target.value)}
+          className="text-xs font-semibold rounded-full px-3 py-1.5 bg-slate-900/90 text-slate-100 border border-slate-700 shadow-lg backdrop-blur cursor-pointer focus:outline-none"
+        >
+          {THEMES.map((t) => (
+            <option key={t.id} value={t.id}>
+              Theme: {t.label}
+            </option>
+          ))}
+        </select>
+      </div>
+    </>
   );
 }
