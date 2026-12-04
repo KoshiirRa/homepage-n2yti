@@ -1,6 +1,6 @@
+import Container from "components/services/widget/container";
 import { useEffect, useState } from "react";
 import useSWR from "swr";
-import Container from "components/services/widget/container";
 
 const fetcher = (url) => fetch(url).then((r) => r.json());
 
@@ -52,13 +52,13 @@ export default function Component({ service }) {
         </div>
 
         {accounts.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 pt-1 border-t border-theme-500/20">
+          <div className="flex flex-col gap-1 pt-1.5 border-t border-theme-500/20">
             {accounts.map((a) => (
               <div
                 key={a.name}
-                className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-theme-200/40 dark:bg-theme-900/50 text-[11px]"
+                className="flex items-center justify-between gap-2 px-2 py-1 rounded bg-theme-200/40 dark:bg-theme-900/50 text-[11px]"
               >
-                <span className="truncate max-w-[140px] opacity-85">{a.name}</span>
+                <span className="truncate opacity-90">{a.name}</span>
                 {a.changePct !== null && (
                   <span className={`font-mono font-bold ${a.changePct >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
                     {a.changePct >= 0 ? "▲ +" : "▼ "}
