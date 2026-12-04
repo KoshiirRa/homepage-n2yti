@@ -16,7 +16,7 @@ async function fetchSimpleFinHoldings() {
   }
 
   try {
-    const parsed = new URL(`${accessUrl}/accounts?balances-only=1`);
+    const parsed = new URL(`${accessUrl}/accounts`);
     const auth =
       parsed.username || parsed.password
         ? `Basic ${Buffer.from(`${decodeURIComponent(parsed.username)}:${decodeURIComponent(parsed.password)}`).toString("base64")}`
